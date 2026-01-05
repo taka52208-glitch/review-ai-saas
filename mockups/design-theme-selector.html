@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>口コミ自動対応SaaS - デザインテーマ選択</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Header */
+        .selector-header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .selector-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .selector-header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 24px 20px;
+            background: rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .tab-btn .theme-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        /* Theme Preview Container */
+        .theme-preview-container {
+            padding: 30px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .theme-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .theme-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Theme Info Card */
+        .theme-info {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .theme-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .theme-info p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 16px;
+        }
+
+        .theme-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .theme-tag {
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Select Button */
+        .select-theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            margin-top: 16px;
+        }
+
+        .select-theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* =========================================
+           THEME 1: Ocean Blue - Professional Trust
+           ========================================= */
+        .theme-ocean {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --secondary: #06b6d4;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #0f172a;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        /* =========================================
+           THEME 2: Forest Green - Calm & Balanced
+           ========================================= */
+        .theme-forest {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --secondary: #10b981;
+            --bg-main: #f0fdf4;
+            --bg-card: #ffffff;
+            --bg-sidebar: #14532d;
+            --text-primary: #14532d;
+            --text-secondary: #4b5563;
+            --border: #d1fae5;
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger: #dc2626;
+        }
+
+        /* =========================================
+           THEME 3: Midnight Purple - Modern & Bold
+           ========================================= */
+        .theme-midnight {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #a78bfa;
+            --bg-main: #1e1b4b;
+            --bg-card: #312e81;
+            --bg-sidebar: #0f0d2a;
+            --text-primary: #f8fafc;
+            --text-secondary: #c4b5fd;
+            --border: #4c1d95;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #f87171;
+        }
+
+        /* =========================================
+           THEME 4: Warm Coral - Friendly & Approachable
+           ========================================= */
+        .theme-coral {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --secondary: #fb923c;
+            --bg-main: #fffbeb;
+            --bg-card: #ffffff;
+            --bg-sidebar: #7c2d12;
+            --text-primary: #451a03;
+            --text-secondary: #78716c;
+            --border: #fed7aa;
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger: #dc2626;
+        }
+
+        /* Dashboard Preview Styles */
+        .dashboard-preview {
+            background: var(--bg-main);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 600px;
+        }
+
+        /* Sidebar */
+        .preview-sidebar {
+            background: var(--bg-sidebar);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 24px;
+        }
+
+        .sidebar-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-logo-icon .material-icons {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .sidebar-logo-text {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .nav-item .material-icons {
+            font-size: 20px;
+        }
+
+        .nav-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .sidebar-footer {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .user-role {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+        }
+
+        /* Main Content */
+        .preview-main {
+            padding: 24px;
+            overflow: auto;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .main-title {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon.blue { background: rgba(14, 165, 233, 0.1); color: #0ea5e9; }
+        .stat-icon.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .stat-icon.orange { background: rgba(249, 115, 22, 0.1); color: #f97316; }
+        .stat-icon.red { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        .stat-trend.up { color: var(--success); }
+        .stat-trend.down { color: var(--danger); }
+
+        /* Platform Tabs */
+        .platform-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: var(--bg-card);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            width: fit-content;
+        }
+
+        .platform-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .platform-tab:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .platform-tab.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .platform-tab img {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+        }
+
+        .tab-badge {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+
+        .platform-tab.active .tab-badge {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Reviews Table */
+        .reviews-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reviews-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            outline: none;
+            font-size: 0.9rem;
+            width: 200px;
+        }
+
+        .search-box .material-icons {
+            color: var(--text-secondary);
+            font-size: 20px;
+        }
+
+        /* Review Items */
+        .review-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto auto auto;
+            gap: 16px;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+
+        .review-item:hover {
+            background: rgba(0,0,0,0.02);
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .review-content {
+            min-width: 0;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .author-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .author-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .review-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-sentiment {
+            min-width: 80px;
+            justify-content: center;
+        }
+
+        .badge-angry {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .badge-dissatisfied {
+            background: rgba(249, 115, 22, 0.1);
+            color: #ea580c;
+        }
+
+        .badge-request {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0284c7;
+        }
+
+        .badge-normal {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        /* Urgency */
+        .urgency {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .urgency-high {
+            color: #dc2626;
+        }
+
+        .urgency-medium {
+            color: #ea580c;
+        }
+
+        .urgency-low {
+            color: #059669;
+        }
+
+        .urgency .material-icons {
+            font-size: 16px;
+        }
+
+        /* Risk Flag */
+        .risk-flag {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .risk-high {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: #fff;
+            animation: pulse-danger 2s infinite;
+        }
+
+        @keyframes pulse-danger {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+        }
+
+        .risk-none {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        /* Status */
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-new {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0284c7;
+        }
+
+        .status-pending {
+            background: rgba(249, 115, 22, 0.1);
+            color: #ea580c;
+        }
+
+        .status-replied {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        /* Actions */
+        .review-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .action-btn .material-icons {
+            font-size: 18px;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star-rating .material-icons {
+            font-size: 16px;
+            color: #fbbf24;
+        }
+
+        .star-rating .material-icons.empty {
+            color: var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-preview {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-sidebar {
+                display: none;
+            }
+
+            .review-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .review-checkbox {
+                display: none;
+            }
+        }
+
+        /* Theme-specific Overrides for Dark Theme */
+        .theme-midnight .stat-icon.blue { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+        .theme-midnight .stat-icon.green { background: rgba(52, 211, 153, 0.2); color: #34d399; }
+        .theme-midnight .stat-icon.orange { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .theme-midnight .stat-icon.red { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+        .theme-midnight .review-item:hover { background: rgba(255,255,255,0.05); }
+        .theme-midnight .search-box { background: rgba(0,0,0,0.3); }
+        .theme-midnight .platform-tab:hover { background: rgba(255,255,255,0.1); }
+
+        /* Footer */
+        .selector-footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .selector-footer p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="selector-header">
+        <h1>口コミ自動対応SaaS - デザインテーマ選択</h1>
+        <p>B2B SaaSにふさわしいプロフェッショナルなデザインを4つご用意しました。長時間の作業でも疲れにくく、炎上リスクや緊急度が一目でわかるUIをお選びください。</p>
+    </header>
+
+    <nav class="tab-navigation">
+        <button class="tab-btn active" data-theme="ocean">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);"></span>
+            Ocean Blue
+        </button>
+        <button class="tab-btn" data-theme="forest">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);"></span>
+            Forest Green
+        </button>
+        <button class="tab-btn" data-theme="midnight">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);"></span>
+            Midnight Purple
+        </button>
+        <button class="tab-btn" data-theme="coral">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);"></span>
+            Warm Coral
+        </button>
+    </nav>
+
+    <main class="theme-preview-container">
+        <!-- Theme 1: Ocean Blue -->
+        <section class="theme-panel active" id="theme-ocean">
+            <div class="theme-info">
+                <h2>Ocean Blue - Professional Trust</h2>
+                <p>信頼感と専門性を重視したクリーンなデザイン。企業向けSaaSの王道カラーで、初めてのユーザーにも安心感を与えます。クリアなコントラストで長時間作業にも最適です。</p>
+                <div class="theme-tags">
+                    <span class="theme-tag">信頼感</span>
+                    <span class="theme-tag">プロフェッショナル</span>
+                    <span class="theme-tag">クリーン</span>
+                    <span class="theme-tag">高視認性</span>
+                </div>
+                <button class="select-theme-btn" onclick="selectTheme('ocean')">
+                    <span class="material-icons">check_circle</span>
+                    このテーマを選択
+                </button>
+            </div>
+
+            <div class="dashboard-preview theme-ocean">
+                <!-- Sidebar -->
+                <aside class="preview-sidebar">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <span class="material-icons">reviews</span>
+                        </div>
+                        <span class="sidebar-logo-text">ReviewAI</span>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <div class="nav-item active">
+                            <span class="material-icons">dashboard</span>
+                            <span>ダッシュボード</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">rate_review</span>
+                            <span>口コミ管理</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">smart_toy</span>
+                            <span>AI設定</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">link</span>
+                            <span>アカウント接続</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">settings</span>
+                            <span>設定</span>
+                        </div>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <div class="user-info">
+                            <div class="user-avatar">TK</div>
+                            <div class="user-details">
+                                <div class="user-name">田中 健太</div>
+                                <div class="user-role">管理者</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="preview-main">
+                    <header class="main-header">
+                        <h1 class="main-title">口コミ管理ダッシュボード</h1>
+                        <div class="header-actions">
+                            <button class="btn-secondary">
+                                <span class="material-icons">refresh</span>
+                                同期
+                            </button>
+                            <button class="btn-primary">
+                                <span class="material-icons">add</span>
+                                アカウント追加
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue">
+                                    <span class="material-icons">inbox</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">147</div>
+                            <div class="stat-label">総口コミ数</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +12% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon orange">
+                                    <span class="material-icons">pending</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">未返信</div>
+                            <div class="stat-trend down">
+                                <span class="material-icons">trending_down</span>
+                                -8% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon green">
+                                    <span class="material-icons">check_circle</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">89%</div>
+                            <div class="stat-label">返信率</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +5% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon red">
+                                    <span class="material-icons">warning</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">炎上リスク</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">priority_high</span>
+                                要対応
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Tabs -->
+                    <div class="platform-tabs">
+                        <button class="platform-tab active">
+                            すべて
+                            <span class="tab-badge">147</span>
+                        </button>
+                        <button class="platform-tab">
+                            Instagram
+                            <span class="tab-badge">52</span>
+                        </button>
+                        <button class="platform-tab">
+                            Facebook
+                            <span class="tab-badge">38</span>
+                        </button>
+                        <button class="platform-tab">
+                            Google
+                            <span class="tab-badge">57</span>
+                        </button>
+                    </div>
+
+                    <!-- Reviews Table -->
+                    <div class="reviews-card">
+                        <div class="reviews-header">
+                            <h3 class="reviews-title">最新の口コミ</h3>
+                            <div class="search-box">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="口コミを検索...">
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">YS</div>
+                                    <span class="author-name">山田 咲良</span>
+                                    <span class="review-time">2時間前 - Instagram</span>
+                                </div>
+                                <p class="review-text">注文した商品が届くまで2週間もかかりました。問い合わせにも全然返事がなくて本当に困りました。もう二度と利用しません。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-angry">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_very_dissatisfied</span>
+                                怒り
+                            </span>
+                            <span class="urgency urgency-high">
+                                <span class="material-icons">bolt</span>
+                                高
+                            </span>
+                            <span class="risk-flag risk-high">
+                                <span class="material-icons" style="font-size: 14px;">local_fire_department</span>
+                                炎上リスク
+                            </span>
+                            <span class="status-badge status-new">新着</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">TN</div>
+                                    <span class="author-name">田中 直樹</span>
+                                    <span class="review-time">5時間前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons empty">star</span>
+                                        <span class="material-icons empty">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">料理は美味しかったですが、店員さんの対応がちょっと...。もう少し丁寧だと嬉しいです。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-dissatisfied">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_dissatisfied</span>
+                                不満
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">SM</div>
+                                    <span class="author-name">佐藤 美咲</span>
+                                    <span class="review-time">昨日 - Facebook</span>
+                                </div>
+                                <p class="review-text">新商品の在庫はいつ入りますか？ずっと待っているのですが...</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-request">
+                                <span class="material-icons" style="font-size: 14px;">help_outline</span>
+                                要望
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">KH</div>
+                                    <span class="author-name">加藤 浩二</span>
+                                    <span class="review-time">2日前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">素晴らしいサービスでした！スタッフの皆さんも親切で、また利用したいと思います。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-normal">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_satisfied</span>
+                                普通
+                            </span>
+                            <span class="urgency urgency-low">
+                                <span class="material-icons">check_circle</span>
+                                低
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-replied">返信済</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- Theme 2: Forest Green -->
+        <section class="theme-panel" id="theme-forest">
+            <div class="theme-info">
+                <h2>Forest Green - Calm & Balanced</h2>
+                <p>自然をイメージした落ち着いたグリーン。目に優しく、長時間作業でも疲れにくい配色です。安心感と成長を感じさせるカラーで、穏やかな対応を促します。</p>
+                <div class="theme-tags">
+                    <span class="theme-tag">目に優しい</span>
+                    <span class="theme-tag">安心感</span>
+                    <span class="theme-tag">自然</span>
+                    <span class="theme-tag">バランス</span>
+                </div>
+                <button class="select-theme-btn" onclick="selectTheme('forest')">
+                    <span class="material-icons">check_circle</span>
+                    このテーマを選択
+                </button>
+            </div>
+
+            <div class="dashboard-preview theme-forest">
+                <!-- Sidebar -->
+                <aside class="preview-sidebar">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <span class="material-icons">reviews</span>
+                        </div>
+                        <span class="sidebar-logo-text">ReviewAI</span>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <div class="nav-item active">
+                            <span class="material-icons">dashboard</span>
+                            <span>ダッシュボード</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">rate_review</span>
+                            <span>口コミ管理</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">smart_toy</span>
+                            <span>AI設定</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">link</span>
+                            <span>アカウント接続</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">settings</span>
+                            <span>設定</span>
+                        </div>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <div class="user-info">
+                            <div class="user-avatar">TK</div>
+                            <div class="user-details">
+                                <div class="user-name">田中 健太</div>
+                                <div class="user-role">管理者</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="preview-main">
+                    <header class="main-header">
+                        <h1 class="main-title">口コミ管理ダッシュボード</h1>
+                        <div class="header-actions">
+                            <button class="btn-secondary">
+                                <span class="material-icons">refresh</span>
+                                同期
+                            </button>
+                            <button class="btn-primary">
+                                <span class="material-icons">add</span>
+                                アカウント追加
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue">
+                                    <span class="material-icons">inbox</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">147</div>
+                            <div class="stat-label">総口コミ数</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +12% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon orange">
+                                    <span class="material-icons">pending</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">未返信</div>
+                            <div class="stat-trend down">
+                                <span class="material-icons">trending_down</span>
+                                -8% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon green">
+                                    <span class="material-icons">check_circle</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">89%</div>
+                            <div class="stat-label">返信率</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +5% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon red">
+                                    <span class="material-icons">warning</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">炎上リスク</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">priority_high</span>
+                                要対応
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Tabs -->
+                    <div class="platform-tabs">
+                        <button class="platform-tab active">
+                            すべて
+                            <span class="tab-badge">147</span>
+                        </button>
+                        <button class="platform-tab">
+                            Instagram
+                            <span class="tab-badge">52</span>
+                        </button>
+                        <button class="platform-tab">
+                            Facebook
+                            <span class="tab-badge">38</span>
+                        </button>
+                        <button class="platform-tab">
+                            Google
+                            <span class="tab-badge">57</span>
+                        </button>
+                    </div>
+
+                    <!-- Reviews Table -->
+                    <div class="reviews-card">
+                        <div class="reviews-header">
+                            <h3 class="reviews-title">最新の口コミ</h3>
+                            <div class="search-box">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="口コミを検索...">
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">YS</div>
+                                    <span class="author-name">山田 咲良</span>
+                                    <span class="review-time">2時間前 - Instagram</span>
+                                </div>
+                                <p class="review-text">注文した商品が届くまで2週間もかかりました。問い合わせにも全然返事がなくて本当に困りました。もう二度と利用しません。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-angry">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_very_dissatisfied</span>
+                                怒り
+                            </span>
+                            <span class="urgency urgency-high">
+                                <span class="material-icons">bolt</span>
+                                高
+                            </span>
+                            <span class="risk-flag risk-high">
+                                <span class="material-icons" style="font-size: 14px;">local_fire_department</span>
+                                炎上リスク
+                            </span>
+                            <span class="status-badge status-new">新着</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">TN</div>
+                                    <span class="author-name">田中 直樹</span>
+                                    <span class="review-time">5時間前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons empty">star</span>
+                                        <span class="material-icons empty">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">料理は美味しかったですが、店員さんの対応がちょっと...。もう少し丁寧だと嬉しいです。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-dissatisfied">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_dissatisfied</span>
+                                不満
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">SM</div>
+                                    <span class="author-name">佐藤 美咲</span>
+                                    <span class="review-time">昨日 - Facebook</span>
+                                </div>
+                                <p class="review-text">新商品の在庫はいつ入りますか？ずっと待っているのですが...</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-request">
+                                <span class="material-icons" style="font-size: 14px;">help_outline</span>
+                                要望
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">KH</div>
+                                    <span class="author-name">加藤 浩二</span>
+                                    <span class="review-time">2日前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">素晴らしいサービスでした！スタッフの皆さんも親切で、また利用したいと思います。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-normal">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_satisfied</span>
+                                普通
+                            </span>
+                            <span class="urgency urgency-low">
+                                <span class="material-icons">check_circle</span>
+                                低
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-replied">返信済</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- Theme 3: Midnight Purple -->
+        <section class="theme-panel" id="theme-midnight">
+            <div class="theme-info">
+                <h2>Midnight Purple - Modern & Bold</h2>
+                <p>ダークテーマ好みの方に最適な、モダンで洗練されたデザイン。目の疲れを軽減しながら、夜間作業やディスプレイの明るさを抑えたい場面で力を発揮します。</p>
+                <div class="theme-tags">
+                    <span class="theme-tag">ダークモード</span>
+                    <span class="theme-tag">モダン</span>
+                    <span class="theme-tag">目に優しい</span>
+                    <span class="theme-tag">洗練</span>
+                </div>
+                <button class="select-theme-btn" onclick="selectTheme('midnight')">
+                    <span class="material-icons">check_circle</span>
+                    このテーマを選択
+                </button>
+            </div>
+
+            <div class="dashboard-preview theme-midnight">
+                <!-- Sidebar -->
+                <aside class="preview-sidebar">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <span class="material-icons">reviews</span>
+                        </div>
+                        <span class="sidebar-logo-text">ReviewAI</span>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <div class="nav-item active">
+                            <span class="material-icons">dashboard</span>
+                            <span>ダッシュボード</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">rate_review</span>
+                            <span>口コミ管理</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">smart_toy</span>
+                            <span>AI設定</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">link</span>
+                            <span>アカウント接続</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">settings</span>
+                            <span>設定</span>
+                        </div>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <div class="user-info">
+                            <div class="user-avatar">TK</div>
+                            <div class="user-details">
+                                <div class="user-name">田中 健太</div>
+                                <div class="user-role">管理者</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="preview-main">
+                    <header class="main-header">
+                        <h1 class="main-title">口コミ管理ダッシュボード</h1>
+                        <div class="header-actions">
+                            <button class="btn-secondary">
+                                <span class="material-icons">refresh</span>
+                                同期
+                            </button>
+                            <button class="btn-primary">
+                                <span class="material-icons">add</span>
+                                アカウント追加
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue">
+                                    <span class="material-icons">inbox</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">147</div>
+                            <div class="stat-label">総口コミ数</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +12% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon orange">
+                                    <span class="material-icons">pending</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">未返信</div>
+                            <div class="stat-trend down">
+                                <span class="material-icons">trending_down</span>
+                                -8% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon green">
+                                    <span class="material-icons">check_circle</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">89%</div>
+                            <div class="stat-label">返信率</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +5% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon red">
+                                    <span class="material-icons">warning</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">炎上リスク</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">priority_high</span>
+                                要対応
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Tabs -->
+                    <div class="platform-tabs">
+                        <button class="platform-tab active">
+                            すべて
+                            <span class="tab-badge">147</span>
+                        </button>
+                        <button class="platform-tab">
+                            Instagram
+                            <span class="tab-badge">52</span>
+                        </button>
+                        <button class="platform-tab">
+                            Facebook
+                            <span class="tab-badge">38</span>
+                        </button>
+                        <button class="platform-tab">
+                            Google
+                            <span class="tab-badge">57</span>
+                        </button>
+                    </div>
+
+                    <!-- Reviews Table -->
+                    <div class="reviews-card">
+                        <div class="reviews-header">
+                            <h3 class="reviews-title">最新の口コミ</h3>
+                            <div class="search-box">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="口コミを検索...">
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">YS</div>
+                                    <span class="author-name">山田 咲良</span>
+                                    <span class="review-time">2時間前 - Instagram</span>
+                                </div>
+                                <p class="review-text">注文した商品が届くまで2週間もかかりました。問い合わせにも全然返事がなくて本当に困りました。もう二度と利用しません。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-angry">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_very_dissatisfied</span>
+                                怒り
+                            </span>
+                            <span class="urgency urgency-high">
+                                <span class="material-icons">bolt</span>
+                                高
+                            </span>
+                            <span class="risk-flag risk-high">
+                                <span class="material-icons" style="font-size: 14px;">local_fire_department</span>
+                                炎上リスク
+                            </span>
+                            <span class="status-badge status-new">新着</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">TN</div>
+                                    <span class="author-name">田中 直樹</span>
+                                    <span class="review-time">5時間前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons empty">star</span>
+                                        <span class="material-icons empty">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">料理は美味しかったですが、店員さんの対応がちょっと...。もう少し丁寧だと嬉しいです。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-dissatisfied">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_dissatisfied</span>
+                                不満
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">SM</div>
+                                    <span class="author-name">佐藤 美咲</span>
+                                    <span class="review-time">昨日 - Facebook</span>
+                                </div>
+                                <p class="review-text">新商品の在庫はいつ入りますか？ずっと待っているのですが...</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-request">
+                                <span class="material-icons" style="font-size: 14px;">help_outline</span>
+                                要望
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">KH</div>
+                                    <span class="author-name">加藤 浩二</span>
+                                    <span class="review-time">2日前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">素晴らしいサービスでした！スタッフの皆さんも親切で、また利用したいと思います。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-normal">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_satisfied</span>
+                                普通
+                            </span>
+                            <span class="urgency urgency-low">
+                                <span class="material-icons">check_circle</span>
+                                低
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-replied">返信済</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- Theme 4: Warm Coral -->
+        <section class="theme-panel" id="theme-coral">
+            <div class="theme-info">
+                <h2>Warm Coral - Friendly & Approachable</h2>
+                <p>温かみのあるコーラルカラーで親しみやすさを演出。カスタマーサービス業務にぴったりの、ポジティブで活力あるデザインです。</p>
+                <div class="theme-tags">
+                    <span class="theme-tag">親しみやすい</span>
+                    <span class="theme-tag">温かみ</span>
+                    <span class="theme-tag">活力</span>
+                    <span class="theme-tag">ポジティブ</span>
+                </div>
+                <button class="select-theme-btn" onclick="selectTheme('coral')">
+                    <span class="material-icons">check_circle</span>
+                    このテーマを選択
+                </button>
+            </div>
+
+            <div class="dashboard-preview theme-coral">
+                <!-- Sidebar -->
+                <aside class="preview-sidebar">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon">
+                            <span class="material-icons">reviews</span>
+                        </div>
+                        <span class="sidebar-logo-text">ReviewAI</span>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <div class="nav-item active">
+                            <span class="material-icons">dashboard</span>
+                            <span>ダッシュボード</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">rate_review</span>
+                            <span>口コミ管理</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">smart_toy</span>
+                            <span>AI設定</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">link</span>
+                            <span>アカウント接続</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="material-icons">settings</span>
+                            <span>設定</span>
+                        </div>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <div class="user-info">
+                            <div class="user-avatar">TK</div>
+                            <div class="user-details">
+                                <div class="user-name">田中 健太</div>
+                                <div class="user-role">管理者</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="preview-main">
+                    <header class="main-header">
+                        <h1 class="main-title">口コミ管理ダッシュボード</h1>
+                        <div class="header-actions">
+                            <button class="btn-secondary">
+                                <span class="material-icons">refresh</span>
+                                同期
+                            </button>
+                            <button class="btn-primary">
+                                <span class="material-icons">add</span>
+                                アカウント追加
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue">
+                                    <span class="material-icons">inbox</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">147</div>
+                            <div class="stat-label">総口コミ数</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +12% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon orange">
+                                    <span class="material-icons">pending</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">未返信</div>
+                            <div class="stat-trend down">
+                                <span class="material-icons">trending_down</span>
+                                -8% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon green">
+                                    <span class="material-icons">check_circle</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">89%</div>
+                            <div class="stat-label">返信率</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">trending_up</span>
+                                +5% 今週
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon red">
+                                    <span class="material-icons">warning</span>
+                                </div>
+                            </div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">炎上リスク</div>
+                            <div class="stat-trend up">
+                                <span class="material-icons">priority_high</span>
+                                要対応
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Tabs -->
+                    <div class="platform-tabs">
+                        <button class="platform-tab active">
+                            すべて
+                            <span class="tab-badge">147</span>
+                        </button>
+                        <button class="platform-tab">
+                            Instagram
+                            <span class="tab-badge">52</span>
+                        </button>
+                        <button class="platform-tab">
+                            Facebook
+                            <span class="tab-badge">38</span>
+                        </button>
+                        <button class="platform-tab">
+                            Google
+                            <span class="tab-badge">57</span>
+                        </button>
+                    </div>
+
+                    <!-- Reviews Table -->
+                    <div class="reviews-card">
+                        <div class="reviews-header">
+                            <h3 class="reviews-title">最新の口コミ</h3>
+                            <div class="search-box">
+                                <span class="material-icons">search</span>
+                                <input type="text" placeholder="口コミを検索...">
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">YS</div>
+                                    <span class="author-name">山田 咲良</span>
+                                    <span class="review-time">2時間前 - Instagram</span>
+                                </div>
+                                <p class="review-text">注文した商品が届くまで2週間もかかりました。問い合わせにも全然返事がなくて本当に困りました。もう二度と利用しません。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-angry">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_very_dissatisfied</span>
+                                怒り
+                            </span>
+                            <span class="urgency urgency-high">
+                                <span class="material-icons">bolt</span>
+                                高
+                            </span>
+                            <span class="risk-flag risk-high">
+                                <span class="material-icons" style="font-size: 14px;">local_fire_department</span>
+                                炎上リスク
+                            </span>
+                            <span class="status-badge status-new">新着</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">TN</div>
+                                    <span class="author-name">田中 直樹</span>
+                                    <span class="review-time">5時間前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons empty">star</span>
+                                        <span class="material-icons empty">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">料理は美味しかったですが、店員さんの対応がちょっと...。もう少し丁寧だと嬉しいです。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-dissatisfied">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_dissatisfied</span>
+                                不満
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">SM</div>
+                                    <span class="author-name">佐藤 美咲</span>
+                                    <span class="review-time">昨日 - Facebook</span>
+                                </div>
+                                <p class="review-text">新商品の在庫はいつ入りますか？ずっと待っているのですが...</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-request">
+                                <span class="material-icons" style="font-size: 14px;">help_outline</span>
+                                要望
+                            </span>
+                            <span class="urgency urgency-medium">
+                                <span class="material-icons">schedule</span>
+                                中
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-pending">未返信</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <input type="checkbox" class="review-checkbox">
+                            <div class="review-content">
+                                <div class="review-author">
+                                    <div class="author-avatar">KH</div>
+                                    <span class="author-name">加藤 浩二</span>
+                                    <span class="review-time">2日前 - Google</span>
+                                    <div class="star-rating">
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                        <span class="material-icons">star</span>
+                                    </div>
+                                </div>
+                                <p class="review-text">素晴らしいサービスでした！スタッフの皆さんも親切で、また利用したいと思います。</p>
+                            </div>
+                            <span class="badge badge-sentiment badge-normal">
+                                <span class="material-icons" style="font-size: 14px;">sentiment_satisfied</span>
+                                普通
+                            </span>
+                            <span class="urgency urgency-low">
+                                <span class="material-icons">check_circle</span>
+                                低
+                            </span>
+                            <span class="risk-flag risk-none">
+                                <span class="material-icons" style="font-size: 14px;">check</span>
+                                安全
+                            </span>
+                            <span class="status-badge status-replied">返信済</span>
+                            <div class="review-actions">
+                                <button class="action-btn" title="返信を作成">
+                                    <span class="material-icons">reply</span>
+                                </button>
+                                <button class="action-btn" title="詳細を見る">
+                                    <span class="material-icons">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+    </main>
+
+    <footer class="selector-footer">
+        <p>テーマを選択すると、プロジェクト全体にそのデザインが適用されます。</p>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.theme-panel').forEach(p => p.classList.remove('active'));
+
+                // Add active class to clicked tab
+                btn.classList.add('active');
+                const themeName = btn.dataset.theme;
+                document.getElementById(`theme-${themeName}`).classList.add('active');
+            });
+        });
+
+        // Theme selection function
+        function selectTheme(themeName) {
+            const themeNames = {
+                'ocean': 'Ocean Blue',
+                'forest': 'Forest Green',
+                'midnight': 'Midnight Purple',
+                'coral': 'Warm Coral'
+            };
+
+            // Store selection (in real app, this would be saved to backend)
+            localStorage.setItem('selectedTheme', themeName);
+
+            // Show confirmation
+            alert(`${themeNames[themeName]} テーマが選択されました。\n\nこの選択は保存されました。実際のアプリケーションでこのテーマが適用されます。`);
+
+            console.log(`Selected theme: ${themeName}`);
+        }
+
+        // Platform tab switching within preview (for demo purposes)
+        document.querySelectorAll('.platform-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const parent = this.closest('.platform-tabs');
+                parent.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Initialize - check if there's a saved theme
+        const savedTheme = localStorage.getItem('selectedTheme');
+        if (savedTheme) {
+            console.log(`Previously selected theme: ${savedTheme}`);
+        }
+    </script>
+</body>
+</html>
